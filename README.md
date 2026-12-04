@@ -4,15 +4,22 @@ battosai is a coding agent that runs on your machine. It is made by Sosuke.
 
 This repository is where bugs and feature requests for battosai are tracked. The source code is not published here.
 
-## Reporting a bug
+## Reporting a bug or asking for a feature
 
 The quickest way is from battosai itself:
 
 - in the terminal, type `/bug`;
-- from the command line, run `battosai bug`;
-- in the web or phone remote, open the menu and choose **Report a bug**.
+- from the command line, run `battosai bug`, or `battosai bug --kind enhancement` for a feature request;
+- in the web or phone remote, open the menu and choose **Report a bug**;
+- ask the agent in your session, for example "report this as a bug" or "file a feature request for ...". It drafts the report from the conversation and leaves out anything private.
 
-battosai shows you the exact report before anything is sent. You can edit it or cancel. You can also [open an issue here](../../issues/new/choose) by hand.
+Nothing is filed until you approve the exact text. You can edit it, send it anonymously, file it under your own GitHub account if `gh` is signed in, keep it as a draft, or cancel. When no one is at a terminal, for example in a script or a headless session, battosai only saves a draft. Review and send it later with `battosai bug drafts` and `battosai bug send ID`. There is no way to skip that confirmation.
+
+You can also [open an issue here](../../issues/new/choose) by hand.
+
+### From other agent tools
+
+`battosai setup --skills` adds a small reporting skill to Claude Code, Codex, Grok and Antigravity, so you can report battosai bugs and feature requests from those tools too. The skill files only through `battosai bug`, with the same approval. `battosai setup --uninstall-skills` removes it.
 
 ## Automatic error reports
 
@@ -20,7 +27,7 @@ When battosai hits an error it did not expect, it can report it for you. The fir
 
 An automatic report opens or updates a public issue in this repository, labelled `auto-report`. It contains:
 
-- the battosai version, operating system and architecture;
+- the battosai version and commit, the Go version, the operating system and architecture, and which part of battosai sent it (terminal, daemon, remote);
 - the kind of error and where in battosai it happened (function names and line numbers in battosai's own code);
 - a short signature, so the same error from many people lands on one issue.
 
