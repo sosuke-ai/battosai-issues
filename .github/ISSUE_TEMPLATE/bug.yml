@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in battosai does not work as it should.
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: "Tip: `/bug` in battosai fills most of this in for you. Please leave out prompts, code and anything private."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Run battosai in ...\n2. Type ...\n3. See ..."
+  - type: input
+    id: version
+    attributes:
+      label: battosai version
+      description: The output of `battosai version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Linux, macOS, Windows, Android, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options: [Terminal, Web remote, Phone app, Desktop app, Command line, Not sure]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      description: Any error text battosai printed. Check it for private details before posting.
+      render: text
